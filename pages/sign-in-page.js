@@ -1,10 +1,12 @@
-import { APP_NAME } from '../ui/components.js';
+import { APP_NAME, segments } from '../ui/components.js';
 import { h, icon } from '../ui/dom.js';
 import { Page } from './page.js';
 
 const field = (label, input, props = {}) => h('label', { className: 'field', ...props }, h('span', {}, label), input);
 
-/** Asks for the family passcode, then for a name. */
+const ACCESS = [[false, 'Standard'], [true, 'Administrator']];
+
+/** Asks for the family passcode, then for a name. The administrator can also choose standard access, which needs no other passcode. */
 export class SignInPage extends Page {
   #card = h('div', { className: 'card' });
   #passcode = h('input', { type: 'password', autocomplete: 'current-password', required: true });
@@ -14,7 +16,7 @@ export class SignInPage extends Page {
 
   content() {
     this.#card.replaceChildren(this.#step('Next', 'Checking…', [field('Family passcode', this.#passcode)], () => this.#checkPasscode()));
-    return [h('div', { className: 'welcome' }, icon('bowl'), h('h1', { className: 'app-name' }, APP_NAME)), this.#card];
+    return [h('div', { className: 'welcome' }, icon('bowl'), h('h1', {}, APP_NAME)), this.#card];
   }
 
   async #checkPasscode() {
@@ -24,18 +26,25 @@ export class SignInPage extends Page {
 
   #askName(members) {
     const admin = h('input', { type: 'password', autocomplete: 'off' });
-    const adminField = field('Admin passcode', admin, { hidden: true });
-    const name = h('select', { required: true, onchange: () => {
-      adminField.hidden = !members.find((m) => m.name === name.value)?.admin;
-    } }, h('option', { value: '' }, 'Choose'), members.map((m) => h('option', { value: m.name }, m.name)));
-    this.#card.replaceChildren(this.#step('Sign In', 'Signing In…', [field('Your name', name), adminField],
-      () => this.#signIn(name.value, admin.value)));
+    const adminField = field('Admin passcode', admin);
+    let asAdmin = false;
+    const access = h('div', { className: 'field' }, h('span', {}, 'Sign in as'),
+      segments('Sign in as', ACCESS, asAdmin, (chosen) => { asAdmin = chosen; showFields(); if (asAdmin) admin.focus(); }));
+    const showFields = () => {
+      access.hidden = !members.find((m) => m.name === name.value)?.admin;
+      adminField.hidden = access.hidden || !asAdmin;
+    };
+    const name = h('select', { required: true, onchange: showFields },
+      h('option', { value: '' }, 'Choose'), members.map((m) => h('option', { value: m.name }, m.name)));
+    showFields();
+    this.#card.replaceChildren(this.#step('Sign In', 'Signing In…', [field('Your name', name), access, adminField],
+      () => this.#signIn({ name: name.value, asAdmin, adminPasscode: admin.value })));
     name.focus();
   }
 
-  async #signIn(name, adminPasscode) {
+  async #signIn(person) {
     const { api, session, library, router } = this.app;
-    session.start(await api.call('login', { passcode: this.#passcode.value, name, adminPasscode }));
+    session.start(await api.call('login', { passcode: this.#passcode.value, ...person }));
     await library.sync();
     router.render();
   }

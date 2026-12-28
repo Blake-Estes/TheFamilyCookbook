@@ -7,7 +7,7 @@ const FILES = [
   'core/device-store.js', 'core/draft-box.js', 'core/library.js', 'core/recipe-finder.js', 'core/router.js',
   'core/session.js', 'models/recipe-draft.js', 'models/recipe-text.js', 'models/recipe.js', 'pages/account-page.js',
   'pages/add-page.js', 'pages/form-page.js', 'pages/history-page.js', 'pages/home-page.js', 'pages/page.js',
-  'pages/recipe-page.js', 'pages/sign-in-page.js', 'ui/components.js', 'ui/dialogs.js', 'ui/dom.js', 'ui/fit-header.js',
+  'pages/recipe-page.js', 'pages/sign-in-page.js', 'ui/components.js', 'ui/dialogs.js', 'ui/dom.js', 'ui/fit-frozen.js',
   'ui/icons.js', 'ui/photos.js', 'ui/shell.js',
 ];
 

@@ -18,7 +18,7 @@ import { RecipePage } from './pages/recipe-page.js';
 import { SignInPage } from './pages/sign-in-page.js';
 import { paintConnection } from './ui/components.js';
 import { toast } from './ui/dialogs.js';
-import { fitHeader } from './ui/fit-header.js';
+import { fitFrozen } from './ui/fit-frozen.js';
 import { Shell } from './ui/shell.js';
 
 const PAGES = { recipe: RecipePage, history: HistoryPage, add: AddPage, form: FormPage, account: AccountPage };
@@ -57,9 +57,9 @@ class App {
     this.session.addEventListener('end', () => this.router.render());
     this.library.addEventListener('change', () => this.router.refresh());
     this.library.addEventListener('problem', (e) => toast(e.message));
-    this.appearance.addEventListener('change', fitHeader);
-    this.router.addEventListener('render', () => { paintConnection(this.connection.online); fitHeader(); });
-    addEventListener('resize', fitHeader);
+    this.appearance.addEventListener('change', fitFrozen);
+    this.router.addEventListener('render', () => { paintConnection(this.connection.online); fitFrozen(); });
+    addEventListener('resize', fitFrozen);
     addEventListener('offline', () => { this.connection.online = false; });
     // iPhones only show a button's pressed look when the page listens for touches.
     document.addEventListener('touchstart', () => {}, { passive: true });

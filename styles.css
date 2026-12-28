@@ -4,13 +4,12 @@
   --page: #f4e9cb; --stripes: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><path fill='%23ddcb99' d='M4.5 0h1v10h-1z'/></svg>");
   --page-deep: #ebdbb0; --dots: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%23d9c48c'><circle cx='6' cy='6' r='1.4'/><circle cx='18' cy='18' r='1.4'/></svg>");
   --page-light: #fbf6e6; --stripes-light: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><path fill='%23eaddb8' d='M4.5 0h1v10h-1z'/></svg>"); --surface: #fff; --ink: #161615; --soft: #55525a; --rule: #dad7dc; --edge: #928d92; --red: #a3231b; --red-pale: #f9e9e7;
-  --accent: #1b3a12; --pale: #f4ecd9; --bronze: #6b5120; --line: #c3a262;
+  --accent: #1b3a12; --pale: #f4ecd9; --bronze: #6b5120;
   --green: #17330f; --button: #274a1d; --gold: #ecd596; --trim: #b8924a; --cream: #e9d5ac;
   --enamel: linear-gradient(#274a1d, #274a1d);
   --panel-top: #17300f; --panel-end: #0d1f08; --panel: linear-gradient(180deg, var(--panel-top), var(--panel-end));
   --brass: linear-gradient(180deg, #f1dfb4, #c39d54 48%, #7d6230);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --title: ui-serif, 'New York', Georgia, 'Noto Serif', serif;
   --script: 'Snell Roundhand', 'Dancing Script', 'Monotype Corsiva', 'Segoe Script', cursive;
 }
 /* Dark mode: charcoal, with pinstripes lighter than the background instead of darker. */
@@ -19,7 +18,7 @@
   --page-deep: #18191b; --dots: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%232b2e30'><circle cx='6' cy='6' r='1.4'/><circle cx='18' cy='18' r='1.4'/></svg>");
   --page-light: #232628; --stripes-light: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10'><path fill='%233b3f42' d='M4.5 0h1v10h-1z'/></svg>");
   --ink: #f3f1ee; --soft: #c8c8ca; --rule: #54585b; --edge: #8f9396; --red: #ffb4ab; --red-pale: #3d1f1d;
-  --accent: #e9d5ac; --pale: #2f2a1f; --bronze: #dcc188; --line: #8f743f; }
+  --accent: #e9d5ac; --pale: #2f2a1f; --bronze: #dcc188; }
 
 * { box-sizing: border-box; }
 /* Safari colors the areas behind the clock and the address bar from this background and from the sticky header and menu, so all three are green. */
@@ -57,7 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Main buttons: plain solid green. */
 .button.primary, .top .button { border: 1.5px solid var(--button); background: var(--button); color: #fff; }
 .button.danger { border-color: currentColor; color: var(--red); }
-.button.wide { width: 100%; }
+.button.wide { display: flex; width: 100%; }
 .button:active { opacity: .7; }
 .button:disabled, .button:has(:disabled) { opacity: .4; cursor: not-allowed; }
 .filebox { position: relative; overflow: hidden; }
@@ -66,28 +65,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 
 /* Top bar */
-.top { flex: none; position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; min-height: 62px; color: #fff;
+.top { flex: none; position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 62px; color: #fff;
   /* The dots are hidden under the green. Keeping them in use stops them blinking when Recipes opens. */
   background: var(--panel), var(--dots) var(--panel-top);
-  padding: calc(6px + env(safe-area-inset-top)) max(16px, 50% - 22rem) 6px; font-size: 17px; }
-/* The gold trim above the bottom menu, matching the one under the search section. */
-.tabs::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--trim); box-shadow: 0 -3px 6px #2a1e0a4d; }
-.top h1 { font-family: var(--title); font-size: min(21px, 5.2vw); font-weight: 600; line-height: 1.2; text-align: center; }
-.top.main h1, .welcome h1 { font-family: var(--script); font-weight: 700; font-synthesis: none; }
-.top.main { grid-template-columns: 1fr auto; }
-.top.main .side:first-child { display: none; }
-/* The dark gold outline is drawn behind the white, so the letters keep their full thickness. */
-.top.main h1 { justify-self: start; font-size: 34px; white-space: nowrap; -webkit-text-stroke: .044em var(--trim); paint-order: stroke fill; }
-/* Apple's script font starts the E of "Estes" with a separate dot, outside the letter, that looks like a comma. This trims it off. */
-@supports (font: -apple-system-body) { .app-name { clip-path: inset(-1em -1em -1em .02em); } }
+  padding: calc(6px + env(safe-area-inset-top)) max(16px, 50% - 22rem) 11px; font-size: 17px; }
+/* The gold trim under the header and above the bottom menu, matching the one under the search section. */
+.top::after, .tabs::before { content: ''; position: absolute; left: 0; right: 0; height: 5px; background: var(--trim); }
+.top::after { bottom: 0; box-shadow: 0 3px 6px #2a1e0a4d; }
+.tabs::before { top: 0; box-shadow: 0 -3px 6px #2a1e0a4d; }
+/* The page's name, only for screen readers. The menu shows it to everyone else. */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .side { display: flex; align-items: center; gap: 4px; }
 .side.end { justify-content: flex-end; gap: 10px; }
-/* The text size button and the connection status: two matching boxes of the same width. */
-.corner { display: grid; width: 74px; grid-auto-rows: 25px; gap: 4px; }
+/* The text size button and the connection status, side by side: two matching boxes of the same size. */
+.corner { display: grid; grid-template-columns: repeat(2, min(74px, 19vw)); grid-auto-rows: 32px; gap: 8px; }
 .top .button { min-height: 44px; min-width: 44px; padding: 4px 12px; white-space: nowrap; }
 /* The text size button is small to look at, but its tap area is still finger-sized. */
 .top .aa { position: relative; min-height: 0; min-width: 0; padding: 0; border-radius: 8px; font-size: 14px; }
-.top .aa::after { content: ''; position: absolute; inset: -8px -6px -29px; }
+.top .aa::after { content: ''; position: absolute; inset: -8px -4px; }
 .top .back { padding-left: 8px; }
 .top .back .icon { width: 20px; height: 20px; }
 .status { white-space: nowrap; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--button); gap: 5px; font-size: 12px; line-height: 1; font-weight: 600; color: #fff; }
@@ -212,7 +207,9 @@ input[type=checkbox] { accent-color: var(--accent); width: 24px; height: 24px; m
 /* Sign in */
 .welcome { text-align: center; padding: calc(4rem + env(safe-area-inset-top)) 0 1.75rem; }
 .welcome .icon { width: 84px; height: 84px; padding: 18px; border: 2px solid transparent; border-radius: 20px; background: var(--enamel) padding-box, var(--brass) border-box; color: var(--cream); }
-.welcome h1 { width: fit-content; font-size: min(2.5rem, 10vw); line-height: 1.2; margin: 1.1rem auto 0; }
+/* Apple's script font starts the E of "Estes" with a separate dot, outside the letter, that looks like a comma. This trims it off. */
+@supports (font: -apple-system-body) { .welcome h1 { clip-path: inset(-1em -1em -1em .02em); } }
+.welcome h1 { width: fit-content; font-family: var(--script); font-weight: 700; font-synthesis: none; font-size: min(2.5rem, 10vw); line-height: 1.2; margin: 1.1rem auto 0; }
 
 /* Pop-ups */
 dialog { border: 0; padding: 0; background: var(--surface); color: var(--ink); max-width: none; }

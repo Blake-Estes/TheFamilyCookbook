@@ -30,11 +30,10 @@ export class RecipeFinder {
   get label() { return VIEWS[this.#view].label; }
   get allLabel() { return VIEWS[this.#view].all; }
 
-  /** Only the categories or authors that have recipes, in the Sheet's order. */
+  /** Every category or author in the Sheet's order, then any that only older recipes still use. */
   get groups() {
     const { known, groupsOf } = VIEWS[this.#view];
-    const used = new Set(this.#library.recipes.flatMap(groupsOf));
-    return [...new Set([...known(this.#library), ...used])].filter((name) => used.has(name));
+    return [...new Set([...known(this.#library), ...this.#library.recipes.flatMap(groupsOf)])];
   }
 
   get results() {

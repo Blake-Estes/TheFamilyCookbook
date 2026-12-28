@@ -20,7 +20,7 @@ export class AccountPage extends Page {
       panel('appearance', 'Appearance', segments('Appearance', Appearance.MODES, appearance.mode, (mode) => { appearance.mode = mode; })),
       panel('deleted', 'Recently Deleted',
         library.deleted.length ? library.deleted.map((recipe) => this.#deletedRow(recipe)) : h('p', { className: 'soft' }, 'None')),
-      button('Sign Out', () => this.#signOut(), { style: 'wide' }),
+      button('Sign Out', () => this.#signOut(), { style: 'primary wide' }),
     ];
   }
 
