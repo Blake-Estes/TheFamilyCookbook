@@ -6,6 +6,8 @@ import { categoryIcon } from '../ui/icons.js';
 
 /** The shape every page shares: what to put in the header, which menu button is selected, and its content. */
 export class Page {
+  #running = 0;
+
   /** @param app the shared services  @param id the recipe in the address, if any */
   constructor(app, id) {
     this.app = app;
@@ -16,6 +18,8 @@ export class Page {
   get tab() { return 'home'; }
   /** Whether to redraw the page when newer recipes load. */
   get showsLibrary() { return true; }
+  /** Whether reloading the app now would lose something. */
+  get isInUse() { return this.#running > 0; }
 
   /** For the header: { title }, or { left, right } buttons, or null to hide it. */
   get header() { return null; }
@@ -29,6 +33,7 @@ export class Page {
   /** Runs an online action from a button, showing progress and any problem beside it. */
   async runFrom(el, label, work, problem) {
     const before = el.textContent;
+    this.#running += 1;
     el.disabled = true;
     el.textContent = label;
     problem?.replaceChildren();
@@ -37,6 +42,7 @@ export class Page {
     } catch (err) {
       this.#showProblem(AppError.messageFor(err), problem);
     } finally {
+      this.#running -= 1;
       el.textContent = before;
       el.disabled = el.hasAttribute('data-online') && !this.app.connection.online;
     }

@@ -7,8 +7,12 @@ import { Page } from './page.js';
 
 /** The ways to start a recipe: from a website, by typing, or from a photo. */
 export class AddPage extends Page {
+  #url = h('input', { type: 'url', inputMode: 'url', placeholder: 'Paste link', 'aria-label': 'Recipe link', required: true });
+  #isReadingPhoto = false;
+
   get tab() { return 'add'; }
   get showsLibrary() { return false; }
+  get isInUse() { return super.isInUse || this.#isReadingPhoto || Boolean(this.#url.value); }
 
   get header() { return { title: 'Add Recipe' }; }
 
@@ -38,14 +42,13 @@ export class AddPage extends Page {
 
   #websitePanel() {
     const problem = h('div');
-    const url = h('input', { type: 'url', inputMode: 'url', placeholder: 'Paste link', 'aria-label': 'Recipe link', required: true });
     const submit = h('button', { className: 'button primary', ...NEEDS_ONLINE }, 'Import');
     const onsubmit = (e) => {
       e.preventDefault();
-      this.runFrom(submit, 'Importing…', () => this.#importLink(url.value.trim()), problem);
+      this.runFrom(submit, 'Importing…', () => this.#importLink(this.#url.value.trim()), problem);
     };
     return panel('website', 'Website',
-      h('form', { noValidate: true, onsubmit }, h('div', { className: 'inline' }, url, submit), problem));
+      h('form', { noValidate: true, onsubmit }, h('div', { className: 'inline' }, this.#url, submit), problem));
   }
 
   async #importLink(url) {
@@ -62,12 +65,14 @@ export class AddPage extends Page {
     const onchange = async (e) => {
       const [file] = e.target.files;
       if (!file) return;
+      this.#isReadingPhoto = true;
       status.replaceChildren(message('Reading the photo. This can take up to a minute…'));
       try {
         await this.#importPhoto(file);
       } catch (err) {
         status.replaceChildren(errorMessage(AppError.messageFor(err)));
       }
+      this.#isReadingPhoto = false;
       e.target.value = ''; // So the same photo can be chosen again after a problem.
     };
     return panel('photo', 'Photo', h('p', { className: 'soft' }, 'Reads clear print. Handwritten cards are attached to type from.'),

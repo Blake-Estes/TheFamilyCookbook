@@ -14,6 +14,8 @@ export class RecipePage extends SavedRecipePage {
   #ticked = new Set();
   #version = null;
 
+  get isInUse() { return super.isInUse || this.#factor !== 1 || this.#ticked.size > 0; }
+
   recipeHeader(recipe) {
     const edit = () => {
       this.app.drafts.open(RecipeDraft.editing(recipe));

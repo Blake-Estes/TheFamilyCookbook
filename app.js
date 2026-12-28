@@ -1,6 +1,7 @@
 // Builds the app from its parts and starts it.
 import { API_URL } from './config.js';
 import { ApiClient } from './core/api-client.js';
+import { AppUpdater } from './core/app-updater.js';
 import { Appearance } from './core/appearance.js';
 import { Connection } from './core/connection.js';
 import { DeviceStore } from './core/device-store.js';
@@ -35,6 +36,7 @@ class App {
     this.drafts = new DraftBox(sessionStorage, localStorage);
     this.appearance = new Appearance(localStorage, document.documentElement, matchMedia('(prefers-color-scheme: dark)'));
     this.router = new Router(new Shell(document.getElementById('app'), this.appearance), (name, id) => this.#createPage(name, id));
+    this.updater = new AppUpdater(navigator.serviceWorker, () => this.router.canReload, () => location.reload());
   }
 
   async start() {
@@ -43,7 +45,7 @@ class App {
     await this.library.open();
     this.router.start();
     this.#keepInSync();
-    navigator.serviceWorker?.register('sw.js').catch((err) => console.warn('Offline copy unavailable', err));
+    this.updater.start().catch((err) => console.warn('Offline copy unavailable', err));
     navigator.storage?.persist?.();
   }
 
@@ -65,14 +67,14 @@ class App {
     document.addEventListener('touchstart', () => {}, { passive: true });
   }
 
-  /** Checks for changes when the app is opened again, comes back online, or has been open for a while. */
+  /** Checks for new recipes and a new version of the app when it is opened again, comes back online, or has been open for a while. */
   #keepInSync() {
-    const sync = () => this.library.sync();
+    const check = () => { this.library.sync(); this.updater.check(); };
     const isDue = () => !document.hidden && (!this.connection.online || this.library.isStale);
-    addEventListener('online', sync);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
-    setInterval(() => { if (isDue()) sync(); }, CHECK_MS);
-    sync();
+    addEventListener('online', check);
+    document.addEventListener('visibilitychange', () => { this.updater.reloadIfWaiting(); if (!document.hidden) check(); });
+    setInterval(() => { this.updater.reloadIfWaiting(); if (isDue()) check(); }, CHECK_MS);
+    check();
   }
 }
 

@@ -13,6 +13,7 @@ export class SignInPage extends Page {
 
   get tab() { return null; }
   get showsLibrary() { return false; }
+  get isInUse() { return Boolean(this.#passcode.value); }
 
   content() {
     this.#card.replaceChildren(this.#step('Next', 'Checking…', [field('Family passcode', this.#passcode)], () => this.#checkPasscode()));

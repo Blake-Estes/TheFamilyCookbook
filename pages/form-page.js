@@ -14,6 +14,7 @@ export class FormPage extends Page {
 
   get tab() { return null; }
   get showsLibrary() { return false; }
+  get isInUse() { return true; }
 
   get header() {
     this.#save.setAttribute('form', 'recipe-form');

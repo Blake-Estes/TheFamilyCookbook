@@ -59,9 +59,16 @@ export class Router extends EventTarget {
 
   /** Redraws the open page with new recipes, without disturbing anything being typed. */
   refresh() {
-    const typing = document.activeElement?.matches('input, textarea, select');
-    if (this.#page.showsLibrary && !typing) this.#draw(this.#shell.scroll);
+    if (this.#page.showsLibrary && !this.#isTyping) this.#draw(this.#shell.scroll);
   }
+
+  /** Whether the whole app could reload without losing anyone's work or place. */
+  get canReload() {
+    const keepsPlace = document.hidden || this.#shell.scroll === 0;
+    return keepsPlace && !this.#page.isInUse && !this.#isTyping && !document.querySelector('dialog[open]');
+  }
+
+  get #isTyping() { return Boolean(document.activeElement?.matches('input, textarea, select')); }
 
   scrollToTop() { this.#shell.scroll = 0; }
 
