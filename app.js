@@ -63,6 +63,8 @@ class App {
     this.router.addEventListener('render', () => { paintConnection(this.connection.online); fitFrozen(); });
     addEventListener('resize', fitFrozen);
     addEventListener('offline', () => { this.connection.online = false; });
+    // iPhones push the page up to show a box above the keyboard, and can leave it there once the keyboard closes.
+    visualViewport?.addEventListener('resize', () => { if (visualViewport.height >= innerHeight) scrollTo(0, 0); });
     // iPhones only show a button's pressed look when the page listens for touches.
     document.addEventListener('touchstart', () => {}, { passive: true });
   }

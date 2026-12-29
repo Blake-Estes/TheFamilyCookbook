@@ -20,26 +20,18 @@
   --ink: #f3f1ee; --soft: #c8c8ca; --rule: #54585b; --edge: #8f9396; --red: #ffb4ab; --red-pale: #3d1f1d;
   --accent: #e9d5ac; --pale: #2f2a1f; --bronze: #dcc188; }
 
-/* Opened from an iPhone's Home Screen, the app is drawn behind the clock, but the iPhone may leave the clock's height out of the screen height and not report it.
-   --missing is that height, or 0 when nothing was left out. */
-:root { --missing: 0px; --screen: 100vh; --clock: max(env(safe-area-inset-top), var(--missing)); }
-@supports (height: 100dvh) {
-  :root { --screen: calc(100dvh + var(--missing)); }
-  @media (display-mode: standalone) { :root { --missing: calc(100lvh - 100dvh); } }
-}
-
 * { box-sizing: border-box; }
 /* Safari colors the areas behind the clock and the address bar from this background and from the sticky header and menu, so all three are green. */
 html { overflow: hidden; overscroll-behavior: none; background: var(--panel-top); font-size: calc(106.25% * var(--text-size, 1)); -webkit-text-size-adjust: 100%; }
 html:has(.top[hidden]) { background: var(--page); }
-/* Pinstripes, which never scroll, so the frozen section always lines up with them. */
-body::before { content: ''; position: absolute; z-index: -1; inset: 0; height: 100lvh; background: var(--stripes) 50% 0 var(--page); }
+/* Pinstripes, which never scroll, so the frozen section always lines up with them. They must be no taller than the app: anything taller lets an iPhone's keyboard push the whole app up under the clock. */
+body::before { content: ''; position: absolute; z-index: -1; inset: 0; height: 100vh; height: 100dvh; background: var(--stripes) 50% 0 var(--page); }
 /* Pages with panels have lighter stripes. On Recipes, the frozen section is a little darker with dots. */
 body:has(.frozen:not(.loose), .panel)::before { background: var(--stripes-light) 50% 0 var(--page-light); }
 .frozen::before { background: var(--dots) 50% 0 var(--page-deep); content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); }
 body { margin: 0; overflow: hidden; color: var(--ink); font: 1rem/1.5 var(--font); overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent; }
 /* The window never scrolls. The header and menu are fixed parts of the frame, and only the middle scrolls, so changing pages cannot move or flash them. */
-#app { display: flex; flex-direction: column; height: var(--screen); }
+#app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .scroll { flex: 1; min-height: 0; overflow: hidden auto; scrollbar-gutter: stable both-edges; overscroll-behavior: contain; padding: 1rem 1rem 1.5rem; }
 .scroll > * { max-width: 44rem; margin-inline: auto; }
@@ -73,10 +65,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 
 /* Top bar */
-.top { flex: none; position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: calc(62px + var(--clock)); color: #fff;
+.top { flex: none; position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 62px; color: #fff;
   /* The dots are hidden under the green. Keeping them in use stops them blinking when Recipes opens. */
   background: var(--panel), var(--dots) var(--panel-top);
-  padding: calc(6px + var(--clock)) max(16px, 50% - 22rem) 11px; font-size: 17px; }
+  padding: calc(6px + env(safe-area-inset-top)) max(16px, 50% - 22rem) 11px; font-size: 17px; }
 /* The gold trim under the header and above the bottom menu, matching the one under the search section. */
 .top::after, .tabs::before { content: ''; position: absolute; left: 0; right: 0; height: 5px; background: var(--trim); }
 .top::after { bottom: 0; box-shadow: 0 3px 6px #2a1e0a4d; }
@@ -218,7 +210,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 24px; height: 24px; m
 .stepper .button:last-child { font-size: 22px; }
 
 /* Sign in */
-.welcome { text-align: center; padding: calc(4rem + var(--clock)) 0 1.75rem; }
+.welcome { text-align: center; padding: calc(4rem + env(safe-area-inset-top)) 0 1.75rem; }
 .welcome .icon { width: 84px; height: 84px; padding: 18px; border: 2px solid transparent; border-radius: 20px; background: var(--enamel) padding-box, var(--brass) border-box; color: var(--cream); }
 /* Apple's script font starts the E of "Estes" with a separate dot, outside the letter, that looks like a comma. This trims it off. */
 @supports (font: -apple-system-body) { .welcome h1 { clip-path: inset(-1em -1em -1em .02em); } }
@@ -227,12 +219,12 @@ input[type=checkbox] { accent-color: var(--accent); width: 24px; height: 24px; m
 /* Pop-ups */
 dialog { border: 0; padding: 0; background: var(--surface); color: var(--ink); max-width: none; }
 dialog::backdrop { background: #0008; }
-.sheet { width: min(100%, 30rem); margin: auto auto calc(-1 * var(--missing)); border-radius: 16px 16px 0 0; }
+.sheet { width: min(100%, 30rem); margin: auto auto 0; border-radius: 16px 16px 0 0; }
 .sheet > div { display: grid; gap: .8rem; padding: 1.4rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
-.photo { width: 100%; height: var(--screen); max-height: none; }
+.photo { width: 100%; height: 100dvh; max-height: none; }
 .photo img { display: block; width: 100%; }
-.photo .button { position: sticky; top: calc(12px + var(--clock)); margin: 12px; }
-#toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom) - var(--missing)); transform: translateX(-50%); background: var(--ink); color: var(--page); font-weight: 600;
+.photo .button { position: sticky; top: calc(12px + env(safe-area-inset-top)); margin: 12px; }
+#toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--page); font-weight: 600;
   padding: .7rem 1.2rem; border-radius: 14px; max-width: calc(100vw - 2rem); width: max-content; z-index: 5; }
 #toast:empty { display: none; }
 
