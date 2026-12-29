@@ -1,6 +1,6 @@
 // Keeps a complete copy of one version of the app on the phone, for speed and offline use.
 // Publishing fills in the version and checksums. That changes this file, so browsers download the new version, and core/app-updater.js switches to it.
-const VERSION = 'b9b72824a553';
+const VERSION = '7382af786d52';
 const CHECKSUMS = {
  "app.js": "sha256-53SfvOVh+A44qEOI8UKdJxgAAszn2S3G3w8a/aJUpWE=",
  "config.js": "sha256-AlqMMwg6G0/cGsb26gujl6V4upXKrkyjWlTtezOfDNk=",
@@ -31,7 +31,7 @@ const CHECKSUMS = {
  "pages/page.js": "sha256-wXV2c/Std+mraxO/BGAMDlpwJphMT1ExDe7VxfNH9tE=",
  "pages/recipe-page.js": "sha256-5kWo/ncTu36VXMU0FCaw4F473qFer6v/XEtlv8Sevm4=",
  "pages/sign-in-page.js": "sha256-DCy8BvD37VvKGHSlNRJ9pjsjNpWxHVq28lCFvvU0NJI=",
- "styles.css": "sha256-QfUIG8aAcD+BqpeR4U3NYTVnLEZyFmRVtPqjNKagsFA=",
+ "styles.css": "sha256-jJy7Irbpn4AXbo/AqqkQ6nFPDupWgO8HXi0FJ9Tk3lQ=",
  "sw.js": "sha256-94dhTJSY5jaRmxa31FgSNqQLwifrDvBReDXes5Z7gps=",
  "ui/components.js": "sha256-2puyirxohoH1QP3ZXp+fVxWRgX0zDqyZFEG15KqFPfc=",
  "ui/dialogs.js": "sha256-SxeCIHRFRap0vwM/UxIImXIjPN6U45GSyGTKMGvt5zQ=",

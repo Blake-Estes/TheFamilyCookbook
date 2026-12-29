@@ -124,7 +124,9 @@ main:has(> .loose) .scroll { overflow: visible; }
 .search .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--soft); }
 .search input[type=search]:not([type=checkbox]):not([type=file]) { padding-left: 48px; border-color: var(--trim); border-radius: 14px; }
 .segments { display: flex; flex-wrap: wrap; gap: 8px; }
-.segments button { flex: none; min-height: 44px; padding: 4px 18px; border: 1.5px solid #000; border-radius: 10px; background: var(--trim); color: #000; font-weight: 400; font-size: min(1rem, 4.7vw); line-height: 1.2; overflow-wrap: normal; }
+.segments button { position: relative; flex: none; min-height: 36px; padding: 4px 16px; border: 1.5px solid #000; border-radius: 10px; background: var(--trim); color: #000; font-weight: 400; font-size: min(1rem, 4.7vw); line-height: 1.2; overflow-wrap: normal; }
+/* The buttons are short, but their tap area is still finger-sized. */
+.segments button::after { content: ''; position: absolute; inset: -6px -4px; }
 .segments [aria-pressed=true] { border-color: var(--button); background: var(--gold); color: var(--green); box-shadow: 0 3px 7px #0008; }
 .segments button:focus-visible { outline-color: var(--accent); outline-offset: 1px; }
 /* The view and filter share a panel. Search is its own box below it. */
@@ -134,6 +136,8 @@ main:has(> .loose) .scroll { overflow: visible; }
 .picker { position: relative; padding: 10px; }
 .finder .picker select { appearance: none; -webkit-appearance: none; padding-right: 48px; border-radius: 10px; text-overflow: ellipsis; cursor: pointer; }
 .picker .icon { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); color: var(--accent); pointer-events: none; }
+/* This section is kept short to leave room for recipes. */
+.finder .picker select, .search input[type=search]:not([type=checkbox]):not([type=file]) { min-height: 40px; padding-block: 4px; }
 /* Pressing a button: it sinks in and darkens for a moment. */
 .segments button:active { background: #a27f3d; color: #000; box-shadow: inset 0 3px 7px #0008; }
 .heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 10px; padding: .5rem 1.1rem; border-radius: 10px; background: var(--button); color: #fff; }
@@ -170,7 +174,8 @@ main:has(> .loose) .scroll { overflow: visible; }
 header.recipe-bar { height: auto; min-height: 56px; margin-bottom: 1rem; text-align: center; }
 header.recipe-bar > div { padding-block: .5rem; }
 .recipe-bar p { margin-top: .1rem; font-size: min(.95rem, 6vw); line-height: 1.35; color: var(--cream); text-wrap: balance; }
-.recipe .segments { margin-bottom: .5rem; }
+/* A gold line between the amount buttons and the ingredients. */
+.recipe .segments { margin-bottom: .5rem; padding-bottom: 12px; border-bottom: 2px solid var(--trim); }
 .ingredients li + li { border-top: 1px solid var(--rule); }
 .ingredients label { display: flex; align-items: flex-start; gap: .8rem; padding: .7rem 0; cursor: pointer; }
 .ingredients li input[type=checkbox] { margin-top: calc(.75rem - 12px); }
