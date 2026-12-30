@@ -159,6 +159,11 @@ main:has(> .loose) .scroll { overflow: visible; }
 .inline { display: flex; flex-wrap: wrap; gap: .6rem; }
 .inline input { flex: 1 1 10rem; width: auto; min-width: 0; }
 .inline .button { flex: 0 0 auto; }
+/* Looks like the other boxes, but only takes a paste. */
+.paste-box { flex: 1 1 10rem; min-width: 0; height: 50px; padding: .7rem .85rem; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--surface); overflow: hidden; -webkit-user-select: text; user-select: text; }
+.soft + .inline { margin-top: .8rem; }
+.paste-box:empty::before { content: 'Paste note'; color: var(--soft); }
+.paste-box img { max-height: 1px; }
 
 /* Recipe */
 .hero { display: block; width: 100%; margin-bottom: 1rem; border-radius: 14px; }

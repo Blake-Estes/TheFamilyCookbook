@@ -1,6 +1,6 @@
 // Keeps a complete copy of one version of the app on the phone, for speed and offline use.
 // Publishing fills in the version and checksums. That changes this file, so browsers download the new version, and core/app-updater.js switches to it.
-const VERSION = '018565363367';
+const VERSION = '6d43605d7d4d';
 const CHECKSUMS = {
  "app.js": "sha256-S8HsyLsyqyzWtejHl0yZR8No0v+oM3boG0OvrmOZgAo=",
  "config.js": "sha256-AlqMMwg6G0/cGsb26gujl6V4upXKrkyjWlTtezOfDNk=",
@@ -20,24 +20,25 @@ const CHECKSUMS = {
  "icons/icon-512.png": "sha256-NvIgn+Z4H7LjQkWTXrHELKRP/2kFIPoG+V2HeE64JYU=",
  "index.html": "sha256-4wNqcxt5vimaN+lQH5Oy2+yEFTPfYPdU/YWF7ySjOtY=",
  "manifest.webmanifest": "sha256-qoifSEGe9VmPP1U/Yewr0hQLH4do4Ks1tF2Qt7tDiuk=",
- "models/recipe-draft.js": "sha256-kpe9ogso9OfpR2KdZdKFz0t2sWqby3QGQotcZg1BdsM=",
- "models/recipe-text.js": "sha256-astoeKz35F2K0O7W45S+WdCg7g8ydsDlA0VXj9IUab0=",
+ "models/recipe-draft.js": "sha256-aHthah4rTPgR45+67eM5/vx3Vu6A7gEIL+yKChecxTc=",
+ "models/recipe-text.js": "sha256-eNJAcYE30FAjCEdufANzWQK4lghjQMu8kfzKNm2gIFw=",
  "models/recipe.js": "sha256-A5WOTHBLTPqLNjMViMl5YGQhO7sH/36FGqoqWGzkIOw=",
  "pages/account-page.js": "sha256-w4Duo+3HK3rZzB5KyRD18UUgjktOMNM/Q3O+9tHdMnI=",
- "pages/add-page.js": "sha256-exnRnkF6ObO5i/TubWSVGToed6727i/s0f18kFmw5cw=",
+ "pages/add-page.js": "sha256-yhi29BZRzDyga4cYYKkPtgac2F24NVDDe7bxuM0pZ/A=",
  "pages/form-page.js": "sha256-N212odDcvkYMhyUyJ0gJT7Om49D7jnXqEEISWgADd88=",
  "pages/history-page.js": "sha256-Nm3negWguiURoLcwG1BZmWIP+Y2jf8PuH/YZmyr9MBM=",
  "pages/home-page.js": "sha256-dPfSUgLwiIWLysHt8cXX92mfi4pvDP81W5TqDdkBiI4=",
  "pages/page.js": "sha256-wXV2c/Std+mraxO/BGAMDlpwJphMT1ExDe7VxfNH9tE=",
  "pages/recipe-page.js": "sha256-5kWo/ncTu36VXMU0FCaw4F473qFer6v/XEtlv8Sevm4=",
  "pages/sign-in-page.js": "sha256-DCy8BvD37VvKGHSlNRJ9pjsjNpWxHVq28lCFvvU0NJI=",
- "styles.css": "sha256-WyBw8H9ggJQjnl6cyc1tNiUan2kwqBzdaj72+9TSYaw=",
- "sw.js": "sha256-94dhTJSY5jaRmxa31FgSNqQLwifrDvBReDXes5Z7gps=",
+ "styles.css": "sha256-i5S3xXeHdslDSg2Q3Iv6q6FuOCYx7PpMJbEcGzgS89A=",
+ "sw.js": "sha256-YUE868dwKhzg5J5ELlrMwAbJs8C6BaSVUgzNBtUTJdQ=",
  "ui/components.js": "sha256-2puyirxohoH1QP3ZXp+fVxWRgX0zDqyZFEG15KqFPfc=",
  "ui/dialogs.js": "sha256-SxeCIHRFRap0vwM/UxIImXIjPN6U45GSyGTKMGvt5zQ=",
  "ui/dom.js": "sha256-gelX8Zz2UYNPD/vbmM+HSoSJnYme7cbTDFwSDwLb++Q=",
  "ui/fit-frozen.js": "sha256-+wNJiPK7SUy4bKMtrsST4CS2cd2nJm5c2amyKL3zPWs=",
  "ui/icons.js": "sha256-ceOxqwoPVh1IP5rH56B+z7DVpDHDEfQYBq4X6xEsbpA=",
+ "ui/pasted-note.js": "sha256-v4VdDB2NfI8o3wfPzaUb3+wUsvqbY2AJ02n2xOkK/N0=",
  "ui/photos.js": "sha256-paA9B+5MnwHSIZHNtzKLVE6nCQUey14jbcbUv0QjT8o=",
  "ui/shell.js": "sha256-tYqld3H0jcEFNf6XZgHnGIhDVcFselervip9NUXzAu8="
 };
@@ -50,7 +51,7 @@ const FILES = [
   'core/session.js', 'models/recipe-draft.js', 'models/recipe-text.js', 'models/recipe.js', 'pages/account-page.js',
   'pages/add-page.js', 'pages/form-page.js', 'pages/history-page.js', 'pages/home-page.js', 'pages/page.js',
   'pages/recipe-page.js', 'pages/sign-in-page.js', 'ui/components.js', 'ui/dialogs.js', 'ui/dom.js', 'ui/fit-frozen.js',
-  'ui/icons.js', 'ui/photos.js', 'ui/shell.js',
+  'ui/icons.js', 'ui/pasted-note.js', 'ui/photos.js', 'ui/shell.js',
 ];
 
 /** Downloads a file. The checksum makes the browser refuse an older copy, which the website's servers can keep handing out for a few minutes. */

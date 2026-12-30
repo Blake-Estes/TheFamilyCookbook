@@ -95,11 +95,14 @@ function partNamed(line) {
   return /^(notes?|tips?)$/.test(words) ? 'notes' : null;
 }
 
-/** Sorts text read from a photo or a video's description into title, ingredients and instructions. The author then reviews it. */
+/** Removes list bullets and checkboxes, such as the "- [ ]" that Notes puts before each line of a checklist. */
+const cleanLine = (line) => line.replace(/[\uFFFC\u00A0]/g, ' ').trim().replace(/^[•·*▪◦⁃‣–-]\s+/, '').replace(/^\[[ x]?\]\s*/i, '');
+
+/** Sorts text read from a photo, a note or a video's description into title, ingredients and instructions. The author then reviews it. */
 export function draftFromText(text) {
   const draft = { title: '', ingredients: '', instructions: '', notes: '' };
   const parts = { top: [], ingredients: [], instructions: [], notes: [] };
-  const lines = (text || '').split('\n').map((l) => l.trim().replace(/^[•·*▪◦-]\s+/, ''));
+  const lines = (text || '').split('\n').map(cleanLine);
   const stepsHaveHeading = lines.some((line) => partNamed(line) === 'instructions');
   let part = 'top';
   lines.forEach((line, i) => {
