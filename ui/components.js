@@ -11,8 +11,16 @@ export const button = (text, onclick, { style = '', ...props } = {}) =>
 
 export const backTo = (hash) => h('a', { className: 'button back', href: hash }, icon('back'), 'Back');
 
+/** Plays the frosted glass over a menu button, from the start if it is still playing. */
+function playGlass(e) {
+  const link = e.currentTarget;
+  link.classList.remove('tapped');
+  link.getBoundingClientRect(); // Makes the browser notice the change, so the effect starts again.
+  link.classList.add('tapped');
+}
+
 export function tabBar() {
-  const tab = (id, hash, name, label) => h('a', { href: hash, 'data-tab': id }, icon(name), label);
+  const tab = (id, hash, name, label) => h('a', { href: hash, 'data-tab': id, onclick: playGlass }, icon(name), label, h('span', { className: 'glass', 'aria-hidden': 'true' }));
   return h('nav', { className: 'tabs', 'aria-label': 'Main' }, h('div', {},
     tab('home', '#/', 'book', 'Recipes'),
     tab('add', '#/add', 'plus', 'Add Recipe'),

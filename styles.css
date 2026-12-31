@@ -99,6 +99,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* The gold is narrower than the area that can be tapped. */
 .tabs [aria-current]::before { content: ''; position: absolute; z-index: -1; inset: 0 max(0px, 50% - 48px); border: 1px solid var(--trim); border-radius: 10px; background: var(--gold); box-shadow: 0 3px 8px #000b; }
 .tabs a:focus-visible, .top .button:focus-visible { outline-color: #fff; }
+/* Frosted glass that swells over a tapped button, blurs its icon, then clears. */
+.tabs .glass { position: absolute; inset: -4px max(-4px, 50% - 54px); border-radius: 20px; opacity: 0; pointer-events: none; background: linear-gradient(160deg, #fff6, #fff1 45%, #fff3); box-shadow: inset 0 0 0 1px #fff8, inset 0 2px 5px #fff6, 0 4px 14px #0006; }
+.tabs .tapped .glass { animation: glass .55s ease-out; }
+@keyframes glass {
+  0% { opacity: 0; transform: scale(.7); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+  30% { opacity: 1; transform: scale(1.08); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  55% { opacity: 1; transform: scale(1); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  100% { opacity: 0; transform: scale(1); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) { .tabs .tapped .glass { animation: none; } }
 
 /* Whatever is selected is bold as well as gold. */
 .segments [aria-pressed=true], .tabs [aria-current] { font-weight: 700; }
