@@ -11,7 +11,7 @@ export const button = (text, onclick, { style = '', ...props } = {}) =>
 
 export const backTo = (hash) => h('a', { className: 'button back', href: hash }, icon('back'), 'Back');
 
-/** Plays the frosted glass over a menu button, from the start if it is still playing. */
+/** Plays the blur over a menu button, from the start if it is still playing. */
 function playGlass(e) {
   const link = e.currentTarget;
   link.classList.remove('tapped');
